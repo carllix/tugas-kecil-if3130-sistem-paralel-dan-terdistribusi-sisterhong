@@ -1,0 +1,80 @@
+Processing image: ../test_cases/birds.jpg
+Processing birds.jpg with mode 0 ...
+
+real	0m0.059s
+user	0m0.020s
+sys	0m0.039s
+Processing birds.jpg with mode 1 ...
+
+real	0m0.057s
+user	0m0.023s
+sys	0m0.034s
+Processing birds.jpg with mode 64 ...
+
+real	0m0.082s
+user	0m0.052s
+sys	0m0.029s
+Processing image: ../test_cases/fish.jpg
+Processing fish.jpg with mode 0 ...
+
+real	0m0.829s
+user	0m0.551s
+sys	0m0.275s
+Processing fish.jpg with mode 1 ...
+
+real	0m0.867s
+user	0m0.569s
+sys	0m0.295s
+Processing fish.jpg with mode 64 ...
+
+real	0m3.641s
+user	0m2.529s
+sys	0m1.089s
+Processing image: ../test_cases/lion.jpg
+Processing lion.jpg with mode 0 ...
+
+real	0m0.130s
+user	0m0.071s
+sys	0m0.058s
+Processing lion.jpg with mode 1 ...
+
+real	0m0.140s
+user	0m0.076s
+sys	0m0.063s
+Processing lion.jpg with mode 64 ...
+
+real	0m0.428s
+user	0m0.301s
+sys	0m0.122s
+Processing image: ../test_cases/snake.jpg
+Processing snake.jpg with mode 0 ...
+
+real	0m0.134s
+user	0m0.070s
+sys	0m0.064s
+Processing snake.jpg with mode 1 ...
+
+real	0m0.139s
+user	0m0.072s
+sys	0m0.066s
+Processing snake.jpg with mode 64 ...
+
+real	0m0.466s
+user	0m0.336s
+sys	0m0.128s
+Processing image: ../test_cases/view.jpg
+Processing view.jpg with mode 0 ...
+
+real	0m0.237s
+user	0m0.152s
+sys	0m0.080s
+Processing view.jpg with mode 1 ...
+
+real	0m0.252s
+user	0m0.160s
+sys	0m0.090s
+Processing view.jpg with mode 64 ...
+
+real	0m0.916s
+user	0m0.616s
+sys	0m0.297s

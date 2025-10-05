@@ -1,0 +1,10 @@
+================ Sobel Edge Detection ================
+Program Type : MPI (Distributed, P=3)
+------------------------------------------------------
+Mode         : 1
+Threshold(s) : 128 
+Timing (ms)
+  Input      : 117
+  Processing : 408
+  Output     : 68
+======================================================
