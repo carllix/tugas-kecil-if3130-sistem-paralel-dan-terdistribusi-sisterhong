@@ -1,5 +1,5 @@
 INPUT_DIR="../test_cases"
-OUTPUT_DIR="./open_mp/output-mp"
+OUTPUT_DIR="./output-mp"
 
 mkdir -p "$OUTPUT_DIR"
 

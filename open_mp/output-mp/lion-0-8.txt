@@ -1,12 +1,11 @@
 ================ Sobel Edge Detection ================
 Program Type : OpenMP
-Threads Used : 4
+Threads Used : 8
 ------------------------------------------------------
-Mode         : 1
-Threshold(s) : 128 
+Mode         : 0
 ------------------------------------------------------
 Timing (ms)
-  Input      : 124
-  Processing : 78
-  Output     : 85
+  Input      : 10
+  Processing : 8
+  Output     : 10
 ======================================================

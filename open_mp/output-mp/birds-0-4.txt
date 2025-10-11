@@ -5,7 +5,7 @@ Threads Used : 4
 Mode         : 0
 ------------------------------------------------------
 Timing (ms)
-  Input      : 121
-  Processing : 78
-  Output     : 95
+  Input      : 1
+  Processing : 0
+  Output     : 1
 ======================================================

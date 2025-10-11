@@ -2,11 +2,10 @@
 Program Type : OpenMP
 Threads Used : 2
 ------------------------------------------------------
-Mode         : 1
-Threshold(s) : 128 
+Mode         : 0
 ------------------------------------------------------
 Timing (ms)
-  Input      : 129
-  Processing : 157
-  Output     : 90
+  Input      : 4
+  Processing : 2
+  Output     : 1
 ======================================================
