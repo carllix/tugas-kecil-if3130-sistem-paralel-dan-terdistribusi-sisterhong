@@ -4,7 +4,7 @@ Program Type : Serial
 Mode         : 0
 ------------------------------------------------------
 Timing (ms)
-  Input      : 2
-  Processing : 2
-  Output     : 1
+  Input      : 3.18
+  Processing : 2.72
+  Output     : 1.35
 ======================================================

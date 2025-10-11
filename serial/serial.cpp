@@ -5,6 +5,7 @@
 #include <fstream>
 #include <string>
 #include <opencv2/opencv.hpp>
+#include <iomanip>
 
 // image struct
 struct Image {
@@ -113,9 +114,9 @@ int main(int argc,char*argv[]){
     saveJPG(res,outputFile);
     auto t3 = std::chrono::high_resolution_clock::now();
 
-    auto tInput  = std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
-    auto tProc   = std::chrono::duration_cast<std::chrono::milliseconds>(t2-t1).count();
-    auto tOutput = std::chrono::duration_cast<std::chrono::milliseconds>(t3-t2).count();
+    auto tInput  = std::chrono::duration<double, std::milli>(t1-t0).count();
+    auto tProc   = std::chrono::duration<double, std::milli>(t2-t1).count();
+    auto tOutput = std::chrono::duration<double, std::milli>(t3-t2).count();
 
     std::cout << "================ Sobel Edge Detection ================\n";
     std::cout << "Program Type : Serial\n";
@@ -128,6 +129,7 @@ int main(int argc,char*argv[]){
     }
     std::cout << "------------------------------------------------------\n";
     std::cout << "Timing (ms)\n";
+    std::cout << std::fixed << std::setprecision(2);
     std::cout << "  Input      : " << tInput  << "\n";
     std::cout << "  Processing : " << tProc   << "\n";
     std::cout << "  Output     : " << tOutput << "\n";
