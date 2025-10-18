@@ -46,6 +46,18 @@ Image sobel(const Image &in, int mode, const std::vector<int> &thresholds)
     int Gy[3][3] = {{1, 2, 1}, {0, 0, 0}, {-1, -2, -1}};
     Image out = in;
 
+    // Pre-compute levels untuk mode multi-threshold biar ga perlu ngitung levels tiap pixel
+    std::vector<int> levels;
+    if (mode == 2)
+    {
+        int bins = thresholds.size() + 1;
+        levels.resize(bins);
+        for (int i = 0; i < bins; i++)
+        {
+            levels[i] = (255 * i) / (bins - 1);
+        }
+    }
+
     for (int y = 1; y < in.h - 1; y++)
     {
         int x = 1;
@@ -70,45 +82,65 @@ Image sobel(const Image &in, int mode, const std::vector<int> &thresholds)
 
                     int gx_coef = Gx[ky + 1][kx + 1];
                     int gy_coef = Gy[ky + 1][kx + 1];
-                    
+
                     // Kalikan 8 pixel dangan koefisien kernelnya
                     __m256i gx_mul = _mm256_mullo_epi32(pixels, _mm256_set1_epi32(gx_coef));
                     __m256i gy_mul = _mm256_mullo_epi32(pixels, _mm256_set1_epi32(gy_coef));
-                    
+
                     // Akumulasi hasil perkalian
                     gx_vec = _mm256_add_epi32(gx_vec, gx_mul);
                     gy_vec = _mm256_add_epi32(gy_vec, gy_mul);
                 }
             }
 
-            // Extract dari register SIMD ke array biasa
-            int gx_arr[8], gy_arr[8];
-            _mm256_storeu_si256(reinterpret_cast<__m256i *>(gx_arr), gx_vec);
-            _mm256_storeu_si256(reinterpret_cast<__m256i *>(gy_arr), gy_vec);
+            __m256i gx_sq = _mm256_mullo_epi32(gx_vec, gx_vec); 
+            __m256i gy_sq = _mm256_mullo_epi32(gy_vec, gy_vec); 
+            __m256i sum_sq = _mm256_add_epi32(gx_sq, gy_sq);
 
-            // Hitung gradient magnitude untuk setiap pixel
-            for (int i = 0; i < 8; i++)
+            __m256 sum_float = _mm256_cvtepi32_ps(sum_sq);
+            __m256 g_float = _mm256_sqrt_ps(sum_float);
+            __m256i g_vec = _mm256_cvttps_epi32(g_float);
+
+
+            if (mode == 0)
             {
-                int sx = gx_arr[i];
-                int sy = gy_arr[i];
-                int g = std::sqrt(sx * sx + sy * sy);
+                // Mode 0: Clamp gradient magnitude ke range 0-255 
+                __m256i max_255 = _mm256_set1_epi32(255);
+                __m256i output_vec = _mm256_min_epi32(g_vec, max_255);
 
-                if (mode == 0)
+                int output_arr[8];
+                _mm256_storeu_si256(reinterpret_cast<__m256i *>(output_arr), output_vec);
+                for (int i = 0; i < 8; i++)
                 {
-                    out.at(x + i, y) = (g > 255) ? 255 : g;
+                    out.at(x + i, y) = (unsigned char)output_arr[i];
                 }
-                else if (mode == 1)
+            }
+            else if (mode == 1)
+            {
+                // Mode 1: Binary threshold inverted (paralel)
+                // g > threshold ? 0 : 255
+                __m256i threshold_vec = _mm256_set1_epi32(thresholds[0]);
+                __m256i mask = _mm256_cmpgt_epi32(g_vec, threshold_vec);
+
+                __m256i val_255 = _mm256_set1_epi32(255);
+                __m256i output_vec = _mm256_andnot_si256(mask, val_255);
+
+                int output_arr[8];
+                _mm256_storeu_si256(reinterpret_cast<__m256i *>(output_arr), output_vec);
+                for (int i = 0; i < 8; i++)
                 {
-                    out.at(x + i, y) = (g > thresholds[0]) ? 0 : 255;
+                    out.at(x + i, y) = (unsigned char)output_arr[i];
                 }
-                else
+            }
+            else
+            {
+                // Mode n: Multi-level threshold
+                int g_arr[8];
+                _mm256_storeu_si256(reinterpret_cast<__m256i *>(g_arr), g_vec);
+
+                for (int i = 0; i < 8; i++)
                 {
-                    int bins = thresholds.size() + 1;
-                    std::vector<int> levels(bins);
-                    for (int j = 0; j < bins; j++)
-                    {
-                        levels[j] = (255 * j) / (bins - 1);
-                    }
+                    int g = g_arr[i];
                     int idx = 0;
                     while (idx < thresholds.size() && g > thresholds[idx])
                         idx++;
@@ -140,12 +172,6 @@ Image sobel(const Image &in, int mode, const std::vector<int> &thresholds)
             }
             else
             {
-                int bins = thresholds.size() + 1;
-                std::vector<int> levels(bins);
-                for (int i = 0; i < bins; i++)
-                {
-                    levels[i] = (255 * i) / (bins - 1);
-                }
                 int idx = 0;
                 while (idx < thresholds.size() && g > thresholds[idx])
                     idx++;
