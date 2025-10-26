@@ -38,18 +38,21 @@ void saveJPG(const Image &img, const std::string &f) {
 // implementasi algoritma nya
 __global__ void sobel(const unsigned char *in, unsigned char *out,int w, int h,int mode,int *thresholds,int numThresholds) 
 {
-
     int x = blockIdx.x * blockDim.x + threadIdx.x;
     int y = blockIdx.y * blockDim.y + threadIdx.y;
 
-    if (x <= 0 || y <= 0 || x >= w-1 || y >= h-1) return;
+    if (x >= w || y >= h) return;        
+    // edge pixels
+    if (x==0 || y==0 || x==w-1 || y==h-1){
+        out[y*w + x] = in[y*w + x];      
+        return;
+    }
 
     int Gx[3][3]={{-1,0,1},{-2,0,2},{-1,0,1}};
     int Gy[3][3]={{1,2,1},{0,0,0},{-1,-2,-1}};
 
     int sx = 0, sy = 0;
 
-    // 3x3 convolution
     for (int ky=-1; ky<=1; ky++) {
         for (int kx=-1; kx<=1; kx++) {
             int px = in[(y+ky)*w + (x+kx)];
@@ -118,6 +121,7 @@ int main(int argc,char*argv[]){
     int *d_thresholds;
     cudaMalloc(&d_in,  imgSize);
     cudaMalloc(&d_out, imgSize);
+
     if (!thresholds.empty())
         cudaMalloc(&d_thresholds, thresholds.size() * sizeof(int));
 
